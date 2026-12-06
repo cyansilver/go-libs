@@ -12,7 +12,7 @@ import (
 // InitDB base on the config
 func InitDB(cf *config.AppConfig) *gorm.DB {
 	db, err := gorm.Open(mysql.Open(cf.DBUrl), &gorm.Config{
-		PrepareStmt: true,
+		PrepareStmt: false,
 	})
 	if err != nil {
 		panic(err)
